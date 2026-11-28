@@ -1,7 +1,7 @@
 {
-  "version": "Beta 4",
-  "versionCode": 5,
-  "url":"none",
+  "version": "GalaxyPort Beta 4",
+  "versionCode": 6,
+  "url": "https://drive.usercontent.google.com/download?id=1Gm6Qf0iXeVFmSLjgmLF-j_FAGU1-3R8D&export=download&authuser=0&confirm=t&uuid=9973f259-bea5-4137-ba01-53240206f81b&at=AMrWOn0V1kksZoByetIEAzLkoFRG%3A1795901500410",
   "sha256": "",
-  "changelog": "none"
+  "changelog": "- Added custom boot animation -based on android .zip boot animation structure\n- Fixed boot duration by ~1 minute\n- Fixed more adaptive brightness stuff\n- Revamped Updater app\n- Fixed MTP\n(DO NOT WIPE DATA, THIS IS AN UPDATER ZIP, NOT THE FULL ROM)"
 }
