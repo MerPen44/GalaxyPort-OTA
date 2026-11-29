@@ -1,7 +1,7 @@
 {
   "version": "GalaxyPort Beta 4",
   "versionCode": 6,
-  "url": "https://drive.usercontent.google.com/download?id=1Gm6Qf0iXeVFmSLjgmLF-j_FAGU1-3R8D&export=download&authuser=0&confirm=t&uuid=451229f7-74e8-42b1-a562-54035b8d9dba&at=AMrWOn25nTkD7LO6K5n5jT5pT6j8%3A1795905367619",
+  "url": "https://ia601609.us.archive.org/20/items/galaxy-port-beta-4-ota-sm-p-610-one-ui-8/GalaxyPort-Beta4-OTA-SM-P610-OneUI8.zip",
   "sha256": "",
   "changelog": "- Added custom boot animation -based on android .zip boot animation structure\n- Fixed boot duration by ~1 minute\n- Fixed more adaptive brightness stuff\n- Revamped Updater app\n- Fixed MTP\n(DO NOT WIPE DATA, THIS IS AN UPDATER ZIP, NOT THE FULL ROM)"
 }
