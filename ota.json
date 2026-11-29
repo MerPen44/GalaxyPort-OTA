@@ -1,7 +1,7 @@
 {
-  "version": "GalaxyPort Beta 4",
-  "versionCode": 6,
-  "url": "https://ia601609.us.archive.org/20/items/galaxy-port-beta-4-ota-sm-p-610-one-ui-8/GalaxyPort-Beta4-OTA-SM-P610-OneUI8.zip",
+  "version": "GalaxyPort Beta 5 (Full ROM)",
+  "versionCode": 7,
+  "url": "https://archive.org/download/galaxy-port-beta-5-sm-p-610-one-ui-8/GalaxyPort-Beta5-SM-P610-OneUI8.zip",
   "sha256": "",
-  "changelog": "- Added custom boot animation -based on android .zip boot animation structure\n- Fixed boot duration by ~1 minute\n- Fixed more adaptive brightness stuff\n- Revamped Updater app\n- Fixed MTP\n(DO NOT WIPE DATA, THIS IS AN UPDATER ZIP, NOT THE FULL ROM)"
+  "changelog": "- Boot time improved signifficantly (>40s)\n- Removed no internet icon in status bar (🚫)\n- Fixed Samsung Account login\n- Completely removed IMEI from settings, now being a wifi only tablet"
 }
