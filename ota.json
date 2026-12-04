@@ -1,7 +1,7 @@
 {
-  "version": "GalaxyPort Beta 5 (Full ROM)",
-  "versionCode": 7,
-  "url": "https://archive.org/download/galaxy-port-beta-5-sm-p-610-one-ui-8_202611/GalaxyPort-Beta5-SM-P610-OneUI8.zip",
+  "version": "Beta 6 (BETA 5 REQUIRED FOR UPGRADE)",
+  "versionCode": 8,
+  "url": "https://archive.org/download/galaxy-port-beta-6-sm-p-610-one-ui-8-ota/GalaxyPort-Beta6-SM-P610-OneUI8-OTA.zip",
   "sha256": "",
-  "changelog": "- Boot time improved signifficantly (>40s)\n- Removed no internet icon in status bar (🚫)\n- Fixed Samsung Account login\n- Completely removed IMEI from settings, now being a wifi only tablet"
+  "changelog": "- Changed the kernel to LongPlus optimized kernel for a smoother experience\n - Fixed SD card recognition issues\n - Added S Pen features\n - More bug fixes"
 }
