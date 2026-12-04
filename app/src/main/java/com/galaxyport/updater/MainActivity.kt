@@ -78,8 +78,8 @@ class MainActivity : AppCompatActivity() {
         applyFonts()
         startOrbEffects()
 
-        val installedVer = getProp("ro.galaxyport.version", "0.7")
-        val installedCode = getProp("ro.galaxyport.version_code", "7").toIntOrNull() ?: 7
+        val installedVer = getProp("ro.galaxyport.version", "0.8")
+        val installedCode = getProp("ro.galaxyport.version_code", "8").toIntOrNull() ?: 8
         tvFooterInfo.text = "GalaxyPort v$installedVer (build $installedCode) • SM-P610"
 
         btnBack.setOnClickListener {
