@@ -144,7 +144,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="GalaxyPort v0.6"
+                        android:text="GalaxyPort Updater v0.8"
                         android:textSize="14sp"
                         android:textStyle="bold"
                         android:textColor="#4DA3FF" />
@@ -183,7 +183,7 @@
                         android:id="@+id/tvUpdateInfo"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="• Current version: GalaxyPort Beta 4\n• Target: SM-P610 (One UI 8.0)\n• Flash in Recovery without wiping /data"
+                        android:text="• Current version: GalaxyPort Beta 6\n• Target: SM-P610 (One UI 8.0)\n• Flash in Recovery without wiping /data"
                         android:textSize="13sp"
                         android:lineSpacingExtra="4dp"
                         android:textColor="#9094A0" />
@@ -220,7 +220,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="GalaxyPort Beta 4 • SM-P610"
+            android:text="GalaxyPort Beta 6 • SM-P610"
             android:textSize="12sp"
             android:textColor="#6E727D" />
     </LinearLayout>
