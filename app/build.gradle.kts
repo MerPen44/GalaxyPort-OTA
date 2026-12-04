@@ -9,8 +9,8 @@ android {
         applicationId = "com.galaxyport.updater"
         minSdk = 33
         targetSdk = 34
-        versionCode = 3
-        versionName = "0.7"
+        versionCode = 4
+        versionName = "0.8"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
