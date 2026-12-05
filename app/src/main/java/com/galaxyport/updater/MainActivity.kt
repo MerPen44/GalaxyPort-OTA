@@ -78,9 +78,9 @@ class MainActivity : AppCompatActivity() {
         applyFonts()
         startOrbEffects()
 
-        val installedVer = getProp("ro.galaxyport.version", "0.8")
-        val installedCode = getProp("ro.galaxyport.version_code", "8").toIntOrNull() ?: 8
-        tvFooterInfo.text = "GalaxyPort v$installedVer (build $installedCode) • SM-P610"
+        val installedVer = getProp("ro.galaxyport.version", "0.9")
+        val installedCode = getProp("ro.galaxyport.version_code", "9").toIntOrNull() ?: 9
+        tvFooterInfo.text = "GalaxyPort $installedVer (installer $installedCode) • SM-P610"
 
         btnBack.setOnClickListener {
             if (cardUpdate.visibility == View.VISIBLE) {
