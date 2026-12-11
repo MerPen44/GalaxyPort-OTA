@@ -78,8 +78,8 @@ class MainActivity : AppCompatActivity() {
         applyFonts()
         startOrbEffects()
 
-        val installedVer = getProp("ro.galaxyport.version", "0.8")
-        val installedCode = getProp("ro.galaxyport.version_code", "8").toIntOrNull() ?: 8
+        val installedVer = getProp("ro.galaxyport.version", "0.9")
+        val installedCode = getProp("ro.galaxyport.version_code", "9").toIntOrNull() ?: 9
         tvFooterInfo.text = "GalaxyPort v$installedVer (build $installedCode) • SM-P610"
 
         btnBack.setOnClickListener {
@@ -222,8 +222,8 @@ class MainActivity : AppCompatActivity() {
                 val changelog = json.optString("changelog", "Stability and reliability improvements.")
                 downloadUrl = json.getString("url")
 
-                val installedVer = getProp("ro.galaxyport.version", "0.5")
-                val installedCode = getProp("ro.galaxyport.version_code", "5").toIntOrNull() ?: 5
+                val installedVer = getProp("ro.galaxyport.version", "0.9")
+                val installedCode = getProp("ro.galaxyport.version_code", "9").toIntOrNull() ?: 9
 
                 runOnUiThread {
                     progressBar.visibility = View.GONE
