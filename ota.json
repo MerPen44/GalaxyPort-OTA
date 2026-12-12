@@ -1,7 +1,7 @@
 {
-  "version": "Beta 6 (BETA 5 REQUIRED FOR UPGRADE)",
-  "versionCode": 8,
-  "url": "https://archive.org/download/galaxy-port-beta-6-sm-p-610-one-ui-8-ota/GalaxyPort-Beta6-SM-P610-OneUI8-OTA.zip",
+  "version": "Beta 6+",
+  "versionCode": 9,
+  "url": "https://archive.org/download/galaxy-port-beta-6-sm-p-610-one-ui-8/GalaxyPort-Beta6%2B-SM-P610-OneUI8.zip",
   "sha256": "",
-  "changelog": "- Changed the kernel to LongPlus optimized kernel for a smoother experience\n - Fixed SD card recognition issues\n - Added S Pen features\n - More bug fixes"
+  "changelog": "- Changed kernel to LineageOS tweaked open-source kernel"
 }
