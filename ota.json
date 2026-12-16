@@ -1,7 +1,7 @@
 {
-  "version": "Beta 6+",
-  "versionCode": 9,
-  "url": "https://archive.org/download/galaxy-port-beta-6-sm-p-610-one-ui-8/GalaxyPort-Beta6%2B-SM-P610-OneUI8.zip",
+  "version": "Beta 7 (6+ REQUIRED)",
+  "versionCode": 10,
+  "url": "https://store-eu-par-8.gofile.io/download/web/efa16510-3977-4618-afef-a5fa34908fd8/GalaxyPort_Beta7_OTA_from_Beta6_SM-P610.zip",
   "sha256": "",
-  "changelog": "- Changed kernel to LineageOS tweaked open-source kernel"
+  "changelog": "-Added user-friendly custom boot animation creator\n- Fixed boot animation low quality\n- Added move to sim & reboot recovery in OTA updater app\n- Improved performance a lot\n- Fixed some bugs"
 }
