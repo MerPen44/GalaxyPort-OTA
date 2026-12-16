@@ -15,17 +15,19 @@ import android.graphics.Typeface
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
+import android.os.PowerManager
 import android.view.View
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import org.json.JSONObject
-import java.io.BufferedReader
 import java.io.File
-import java.io.InputStreamReader
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -33,6 +35,7 @@ class MainActivity : AppCompatActivity() {
 
     private val otaUrl = "https://raw.githubusercontent.com/MerPen44/GalaxyPort-OTA/main/ota.json"
     private var downloadUrl: String? = null
+    private var downloadId: Long = -1L
     private var newVersionName: String = ""
 
     private lateinit var orbContainer: View
@@ -51,6 +54,14 @@ class MainActivity : AppCompatActivity() {
     private lateinit var progressBar: LinearProgressIndicator
     private lateinit var btnAction: Button
     private lateinit var btnBack: View
+
+    private val sdMoveLauncher = registerForActivityResult(
+        ActivityResultContracts.CreateDocument("application/zip")
+    ) { destUri: Uri? ->
+        if (destUri != null) {
+            moveDownloadedZipToUri(destUri)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -78,9 +89,9 @@ class MainActivity : AppCompatActivity() {
         applyFonts()
         startOrbEffects()
 
-        val installedVer = getProp("ro.galaxyport.version", "0.9")
+        val installedVer = getProp("ro.galaxyport.version", "Beta 7")
         val installedCode = getProp("ro.galaxyport.version_code", "9").toIntOrNull() ?: 9
-        tvFooterInfo.text = "GalaxyPort $installedVer (installer $installedCode) • SM-P610"
+        tvFooterInfo.text = "GalaxyPort $installedVer (build $installedCode) • SM-P610"
 
         btnBack.setOnClickListener {
             if (cardUpdate.visibility == View.VISIBLE) {
@@ -96,7 +107,7 @@ class MainActivity : AppCompatActivity() {
             when (btnAction.tag) {
                 "CHECK" -> checkForUpdates()
                 "DOWNLOAD" -> startDownload()
-                "REBOOT" -> tvSubStatus.text = "Saved in Downloads/. Reboot to Recovery to flash!"
+                "REBOOT" -> showPostDownloadDialog()
                 else -> checkForUpdates()
             }
         }
@@ -117,12 +128,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun startOrbEffects() {
-        // Real hardware Gaussian blur on the orb (API 31+, minSdk is 33)
         orbContainer.setRenderEffect(
             RenderEffect.createBlurEffect(95f, 95f, Shader.TileMode.CLAMP)
         )
-
-        val warmAnim = ObjectAnimator.ofPropertyValuesHolder(
+        ObjectAnimator.ofPropertyValuesHolder(
             orbWarm,
             PropertyValuesHolder.ofFloat(View.TRANSLATION_X, -26f, 22f),
             PropertyValuesHolder.ofFloat(View.TRANSLATION_Y, -24f, 18f),
@@ -133,9 +142,9 @@ class MainActivity : AppCompatActivity() {
             repeatCount = ValueAnimator.INFINITE
             repeatMode = ValueAnimator.REVERSE
             interpolator = AccelerateDecelerateInterpolator()
+            start()
         }
-
-        val coolAnim = ObjectAnimator.ofPropertyValuesHolder(
+        ObjectAnimator.ofPropertyValuesHolder(
             orbCool,
             PropertyValuesHolder.ofFloat(View.TRANSLATION_X, 24f, -20f),
             PropertyValuesHolder.ofFloat(View.TRANSLATION_Y, 28f, -18f),
@@ -146,19 +155,14 @@ class MainActivity : AppCompatActivity() {
             repeatCount = ValueAnimator.INFINITE
             repeatMode = ValueAnimator.REVERSE
             interpolator = AccelerateDecelerateInterpolator()
+            start()
         }
-
-        warmAnim.start()
-        coolAnim.start()
     }
 
     private fun applyFonts() {
-        // 1. Check if user bundled SamsungSharpSans in assets/fonts/
         val assetBold = tryLoadAssetFont("fonts/SamsungSharpSans-Bold.ttf")
             ?: tryLoadAssetFont("fonts/SamsungSharpSans.ttf")
         val assetReg = tryLoadAssetFont("fonts/SamsungSharpSans-Regular.ttf") ?: assetBold
-
-        // 2. Otherwise fall back to built-in Samsung One UI system fonts on the tablet
         val sysBold = assetBold
             ?: tryLoadSysFont("/system/fonts/SamsungOneUI-700.ttf")
             ?: tryLoadSysFont("/system/fonts/OneUISans-VF.ttf")
@@ -209,7 +213,6 @@ class MainActivity : AppCompatActivity() {
 
         Thread {
             try {
-                // ?t=... bypasses GitHub Raw's 5-minute cache
                 val conn = URL("$otaUrl?t=${System.currentTimeMillis()}").openConnection() as HttpURLConnection
                 conn.connectTimeout = 8000
                 conn.readTimeout = 8000
@@ -222,15 +225,15 @@ class MainActivity : AppCompatActivity() {
                 val changelog = json.optString("changelog", "Stability and reliability improvements.")
                 downloadUrl = json.getString("url")
 
-                val installedVer = getProp("ro.galaxyport.version", "0.5")
-                val installedCode = getProp("ro.galaxyport.version_code", "5").toIntOrNull() ?: 5
+                val installedVer = getProp("ro.galaxyport.version", "Beta 7")
+                val installedCode = getProp("ro.galaxyport.version_code", "9").toIntOrNull() ?: 9
 
                 runOnUiThread {
                     progressBar.visibility = View.GONE
                     if (remoteCode > installedCode) {
-                        tvVersionTag.text = "GalaxyPort v$newVersionName"
+                        tvVersionTag.text = "GalaxyPort $newVersionName"
                         tvChangelog.text = changelog
-                        tvUpdateInfo.text = "• Installed: v$installedVer (build $installedCode)\n• New version: v$newVersionName (build $remoteCode)\n• Flash in Recovery without wiping /data"
+                        tvUpdateInfo.text = "• Installed: $installedVer (build $installedCode)\n• New version: $newVersionName (build $remoteCode)\n• Flash in Recovery without wiping /data"
                         crossfade(layoutSplash, cardUpdate)
                         btnAction.text = "Download files"
                         btnAction.tag = "DOWNLOAD"
@@ -261,31 +264,107 @@ class MainActivity : AppCompatActivity() {
         btnAction.isEnabled = false
 
         val request = DownloadManager.Request(Uri.parse(url))
-            .setTitle("GalaxyPort v$newVersionName")
-            .setDescription("Downloading ROM update zip...")
+            .setTitle("GalaxyPort $newVersionName")
+            .setDescription("Downloading update...")
             .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-            .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "GalaxyPort-v$newVersionName.zip")
+            .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "GalaxyPort-$newVersionName.zip")
 
         val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
-        dm.enqueue(request)
+        downloadId = dm.enqueue(request)
     }
 
     private val onDownloadComplete = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
+            val id = intent?.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L) ?: -1L
+            if (id != downloadId) return
             runOnUiThread {
                 progressBar.visibility = View.GONE
-                tvSubStatus.text = "Download complete!\nSaved to Downloads/GalaxyPort-v$newVersionName.zip"
-                btnAction.text = "Ready to flash"
+                tvSubStatus.text = "Download complete!\nReady to move to SD card or reboot to Recovery."
+                btnAction.text = "Install / Move to SD"
                 btnAction.tag = "REBOOT"
                 btnAction.isEnabled = true
+                showPostDownloadDialog()
             }
         }
     }
 
+    private fun showPostDownloadDialog() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Update Downloaded")
+            .setMessage("Would you like to move GalaxyPort-$newVersionName.zip to your SD card before rebooting to Recovery?")
+            .setPositiveButton("Move to SD Card") { _, _ ->
+                sdMoveLauncher.launch("GalaxyPort-$newVersionName.zip")
+            }
+            .setNeutralButton("Reboot to Recovery") { _, _ ->
+                rebootToRecovery()
+            }
+            .setNegativeButton("Later", null)
+            .show()
+    }
+
+    private fun moveDownloadedZipToUri(destUri: Uri) {
+        progressBar.visibility = View.VISIBLE
+        tvSubStatus.text = "Moving update zip to SD card..."
+        btnAction.isEnabled = false
+
+        Thread {
+            var moved = false
+            var err = ""
+            try {
+                val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+                val srcUri = dm.getUriForDownloadedFile(downloadId)
+                    ?: throw IllegalStateException("Downloaded file not found")
+                contentResolver.openInputStream(srcUri)?.use { inp ->
+                    contentResolver.openOutputStream(destUri)?.use { out ->
+                        inp.copyTo(out)
+                    } ?: throw IllegalStateException("Cannot write to selected location")
+                }
+                dm.remove(downloadId)
+                moved = true
+            } catch (e: Exception) {
+                err = e.localizedMessage ?: "Move failed"
+            }
+
+            runOnUiThread {
+                progressBar.visibility = View.GONE
+                btnAction.isEnabled = true
+                if (moved) {
+                    tvSubStatus.text = "Moved to SD card! Ready to reboot to Recovery."
+                    MaterialAlertDialogBuilder(this)
+                        .setTitle("Moved to SD Card")
+                        .setMessage("Update zip is saved on your SD card. Reboot to Recovery now?")
+                        .setPositiveButton("Reboot to Recovery") { _, _ -> rebootToRecovery() }
+                        .setNegativeButton("Later", null)
+                        .show()
+                } else {
+                    Toast.makeText(this, "Move failed: $err", Toast.LENGTH_LONG).show()
+                }
+            }
+        }.start()
+    }
+
+    private fun rebootToRecovery() {
+        try {
+            val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+            pm.reboot("recovery")
+        } catch (e: SecurityException) {
+            Toast.makeText(
+                this,
+                "Reboot permission missing — make sure app is in /system/priv-app/ with privapp-permissions!",
+                Toast.LENGTH_LONG
+            ).show()
+        } catch (e: Exception) {
+            Toast.makeText(this, "Reboot failed: ${e.localizedMessage}", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    // Reflection avoids Runtime.exec("getprop") which SELinux blocks in priv-app
     private fun getProp(key: String, def: String): String {
         return try {
-            val proc = Runtime.getRuntime().exec(arrayOf("getprop", key))
-            BufferedReader(InputStreamReader(proc.inputStream)).readLine()?.trim() ?: def
+            val cls = Class.forName("android.os.SystemProperties")
+            val get = cls.getMethod("get", String::class.java, String::class.java)
+            val v = get.invoke(null, key, def) as? String
+            if (v.isNullOrEmpty()) def else v
         } catch (_: Exception) {
             def
         }
