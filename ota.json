@@ -1,7 +1,7 @@
 {
   "version": "Beta 7 (6+ REQUIRED)",
   "versionCode": 10,
-  "url": "https://store-eu-par-8.gofile.io/download/web/efa16510-3977-4618-afef-a5fa34908fd8/GalaxyPort_Beta7_OTA_from_Beta6_SM-P610.zip",
+  "url": "https://drive.usercontent.google.com/download?id=1BjVqwlZp8PJCQyV9XK0c_S4QvA4142st&export=download&authuser=2&confirm=t&uuid=316ec6b5-1618-423f-87bb-417f16d07b9a&at=AHZVoINGMcc_A8bIAr1f9X4A7FmX%3A1797843628751",
   "sha256": "",
   "changelog": "-Added user-friendly custom boot animation creator\n- Fixed boot animation low quality\n- Added move to sim & reboot recovery in OTA updater app\n- Improved performance a lot\n- Fixed some bugs"
 }
