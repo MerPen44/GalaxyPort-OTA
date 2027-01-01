@@ -1,7 +1,7 @@
 {
   "version": "Beta 8 (7 REQUIRED)",
   "versionCode": 11,
-  "url": "https://drive.usercontent.google.com/download?id=1e4xUn4aH0Qm22v5ntNotWy8qCFA88hKC&export=download&authuser=4",
+  "url": "https://drive.usercontent.google.com/download?id=1e4xUn4aH0Qm22v5ntNotWy8qCFA88hKC&export=download&authuser=4&confirm=t&uuid=b949e4e9-c70a-4cd5-a2f0-5fb98d327884&at=AHZVoINy0s343taIJuGmlm9bdQLu%3A1798823803295",
   "sha256": "",
   "changelog": "• Removed AOD and fingerprint entries from Settings.\n• Startup caption after restart/PIN now shows \"Starting tablet...\".\n• Banner now appears on About device → Software info.\n• Software update tab now opens GalaxyPort Updater (updated to Beta 8, versionCode 10).\n• Added rootless Blur toggle with keyguard blur support.\n• Camera Go removed.\n• Desktop Mode (on-device DeX):\n- Multiple desktops with add-desktop (+) button.\n- Open apps in pop up and with multiple desktops\n• Good Lock Home Up / Task Changer:\n- Layout is no longer forced to Grid when desktop mode is off.\n- Non-grid layouts such as Slim list/Vertical now work.\n- Suppressed the false \"layout is fixed to Grid\" toast.\n• Removed baked-in Magisk"
 }
